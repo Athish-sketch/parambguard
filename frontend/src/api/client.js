@@ -81,6 +81,13 @@ async function requestJson(path, options = {}) {
       },
       ...fetchOpts,
     });
+  } catch (err) {
+    if (err?.name === 'AbortError' || controller.signal.aborted) {
+      throw new Error(
+        'Server is taking longer to wake up. Please try again in a few seconds.'
+      );
+    }
+    throw err;
   } finally {
     clearTimeout(timer);
   }
@@ -114,7 +121,7 @@ export function verifyEmailOnServer(email) {
   return requestJson('/api/auth/verify-email', {
     method: 'POST',
     body: JSON.stringify({ email }),
-    timeoutMs: 6000,
+    timeoutMs: 45000,
   });
 }
 
@@ -122,7 +129,7 @@ export function registerWithGmail({ email, password, full_name }) {
   return requestJson('/api/auth/register', {
     method: 'POST',
     body: JSON.stringify({ email, password, full_name }),
-    timeoutMs: 10000,
+    timeoutMs: 55000,
   });
 }
 
@@ -130,7 +137,7 @@ export function loginWithGmail({ email, password }) {
   return requestJson('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
-    timeoutMs: 10000,
+    timeoutMs: 55000,
   });
 }
 
@@ -138,7 +145,7 @@ export function loginWithGoogle(payload) {
   return requestJson('/api/auth/google', {
     method: 'POST',
     body: JSON.stringify(payload),
-    timeoutMs: 10000,
+    timeoutMs: 55000,
   });
 }
 
@@ -168,14 +175,14 @@ export function postSyncBatch(payload) {
   return requestJson('/api/sync', {
     method: 'POST',
     body: JSON.stringify(payload),
-    timeoutMs: 20000,
+    timeoutMs: 55000,
   });
 }
 
 export function postLockPlot(plotId) {
   return requestJson(`/api/plots/${plotId}/lock`, {
     method: 'POST',
-    timeoutMs: 10000,
+    timeoutMs: 45000,
   });
 }
 

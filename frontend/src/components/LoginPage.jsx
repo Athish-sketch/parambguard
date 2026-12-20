@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Eye,
@@ -10,6 +10,7 @@ import {
   User,
 } from 'lucide-react';
 import {
+  checkBackendHealth,
   getGoogleClientId,
   loginWithGmail,
   loginWithGoogle,
@@ -91,6 +92,11 @@ export function LoginPage({ onAuthenticated }) {
 
   const isSignUp = mode === 'signup';
   const hasGoogleClient = Boolean(getGoogleClientId());
+
+  // Silently wake up sleeping cloud backend as soon as the login page opens
+  useEffect(() => {
+    void checkBackendHealth().catch(() => {});
+  }, []);
 
   const verifyEmail = async (rawValue, focusNext = false) => {
     setError('');
