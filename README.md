@@ -1,6 +1,5 @@
 # ParambGuard — Offline-First Land & Spatial Tree Locator PWA
 
-> **B.Sc. Computer Science Final-Semester Project & Technical Manual**
 
 **ParambGuard** is an offline-first Progressive Web App (PWA) and FastAPI backend built for **landowners** to map their property boundaries and locate, photograph, and protect high-value standing trees—such as **Teak (*Thekk*)**, **Jackfruit (*Plavu*)**, **Wild Jack (*Anjili*)**, and **Rosewood (*Eetti*)**—on mixed plantations (*paramb*), even in zero-connectivity rural areas.
 
